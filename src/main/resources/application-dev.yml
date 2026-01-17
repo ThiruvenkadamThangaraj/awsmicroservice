@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+aws:
+  region: us-east-1
+
+logging:
+  level:
+    com.aws.microservice: DEBUG

@@ -1,0 +1,12 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+aws:
+  region: us-east-1
+
+logging:
+  level:
+    com.aws.microservice: INFO
+    root: WARN

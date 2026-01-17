@@ -1,0 +1,19 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    endpoint: ${DYNAMODB_ENDPOINT:http://localhost:4566}
+  s3:
+    endpoint: ${S3_ENDPOINT:http://localhost:4566}
+  sns:
+    endpoint: ${SNS_ENDPOINT:http://localhost:4566}
+  sqs:
+    endpoint: ${SQS_ENDPOINT:http://localhost:4566}
+
+logging:
+  level:
+    com.aws.microservice: DEBUG

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: aws-microservice
+  
+server:
+  port: 8080
+
+aws:
+  region: us-east-1
+  dynamodb:
+    table-name: Products
+    endpoint: ${DYNAMODB_ENDPOINT:}
+  s3:
+    bucket-name: microservice-images
+    endpoint: ${S3_ENDPOINT:}
+  sns:
+    topic-arn: arn:aws:sns:${aws.region}:${AWS_ACCOUNT_ID:}:product-events
+    endpoint: ${SNS_ENDPOINT:}
+  sqs:
+    queue-url: https://sqs.${aws.region}.amazonaws.com/${AWS_ACCOUNT_ID:}/product-queue
+    endpoint: ${SQS_ENDPOINT:}
+
+logging:
+  level:
+    root: INFO
+    com.aws.microservice: DEBUG
+    software.amazon.awssdk: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
